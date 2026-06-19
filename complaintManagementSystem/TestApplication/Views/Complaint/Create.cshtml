@@ -1,0 +1,51 @@
+@model Complaint
+@{
+    ViewData["Title"] = "Register Complaint";
+}
+
+<main class="page">
+    <div class="page-title">
+        <div>
+            <h1>Register Complaint</h1>
+            <p class="subtitle">Create a new complaint in the temporary mock store.</p>
+        </div>
+        <a class="btn btn-secondary" asp-action="Index">Back to Complaints</a>
+    </div>
+
+    <section class="card">
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(false, "", new { @class = "validation-summary-errors" })
+
+            <div class="form-grid">
+                <div class="form-group span-2">
+                    <label asp-for="Title"></label>
+                    <input asp-for="Title" placeholder="Brief complaint title" />
+                    <span asp-validation-for="Title"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CategoryId"></label>
+                    <select asp-for="CategoryId" asp-items="ViewBag.Categories"></select>
+                    <span asp-validation-for="CategoryId"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="DepartmentId"></label>
+                    <select asp-for="DepartmentId" asp-items="ViewBag.Departments"></select>
+                    <span asp-validation-for="DepartmentId"></span>
+                </div>
+
+                <div class="form-group span-2">
+                    <label asp-for="Description"></label>
+                    <textarea asp-for="Description" placeholder="Describe the issue, impact, and any useful context"></textarea>
+                    <span asp-validation-for="Description"></span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" type="submit">Submit Complaint</button>
+            </div>
+        </form>
+    </section>
+</main>

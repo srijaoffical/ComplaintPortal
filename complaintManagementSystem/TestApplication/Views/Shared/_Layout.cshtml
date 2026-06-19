@@ -1,0 +1,51 @@
+@using Microsoft.AspNetCore.Http
+@{
+    var userName = Context.Session.GetString("UserName");
+    var userRole = Context.Session.GetString("UserRole");
+    var isLoggedIn = !string.IsNullOrWhiteSpace(userName);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Terra CMS</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <div class="shell">
+        <header class="topbar">
+            <a class="brand" asp-controller="User" asp-action="Dashboard">
+                <span class="brand-mark">T</span>
+                <span>Terra CMS</span>
+            </a>
+            <nav class="nav-links">
+                @if (isLoggedIn)
+                {
+                    <span>@userName (@userRole)</span>
+                    <a asp-controller="User" asp-action="Dashboard">Dashboard</a>
+                    <a asp-controller="Complaint" asp-action="Index">Complaints</a>
+                    <a asp-controller="Complaint" asp-action="Create">Register Complaint</a>
+                    @if (userRole == UserRole.Admin.ToString())
+                    {
+                        <a asp-controller="User" asp-action="Index">Users</a>
+                    }
+                    <a asp-controller="User" asp-action="Logout">Logout</a>
+                }
+                else
+                {
+                    <a asp-controller="User" asp-action="Login">Login</a>
+                    <a asp-controller="User" asp-action="Register">Register</a>
+                }
+            </nav>
+        </header>
+
+        @RenderBody()
+
+        <footer class="footer">
+            IFFCO Complaint Management System - internship mock build using in-memory data.
+        </footer>
+    </div>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

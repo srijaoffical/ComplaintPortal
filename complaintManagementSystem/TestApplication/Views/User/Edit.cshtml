@@ -1,0 +1,49 @@
+@model User
+@{
+    ViewData["Title"] = "Edit User";
+}
+
+<main class="page">
+    <div class="page-title">
+        <div>
+            <h1>Edit User</h1>
+            <p class="subtitle">Update a mock user record.</p>
+        </div>
+        <a class="btn btn-secondary" asp-action="Index">Back to Users</a>
+    </div>
+
+    <section class="card">
+        <form asp-action="Edit" asp-route-id="@Model.UserId" method="post">
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(false, "", new { @class = "validation-summary-errors" })
+            <input asp-for="UserId" type="hidden" />
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label asp-for="Name"></label>
+                    <input asp-for="Name" />
+                    <span asp-validation-for="Name"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" />
+                    <span asp-validation-for="Email"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Role"></label>
+                    <select asp-for="Role" asp-items="Html.GetEnumSelectList<UserRole>()"></select>
+                    <span asp-validation-for="Role"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="DepartmentId"></label>
+                    <select asp-for="DepartmentId" asp-items="ViewBag.Departments"></select>
+                    <span asp-validation-for="DepartmentId"></span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" type="submit">Save Changes</button>
+            </div>
+        </form>
+    </section>
+</main>

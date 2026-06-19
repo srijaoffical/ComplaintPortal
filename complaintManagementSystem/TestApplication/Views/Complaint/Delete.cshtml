@@ -1,0 +1,37 @@
+@model Complaint
+@{
+    ViewData["Title"] = "Delete Complaint";
+}
+
+<main class="page">
+    <div class="page-title">
+        <div>
+            <h1>Delete Complaint</h1>
+            <p class="subtitle">Remove this complaint from the in-memory mock store.</p>
+        </div>
+        <a class="btn btn-secondary" asp-action="Index">Back to Complaints</a>
+    </div>
+
+    <section class="card">
+        <dl class="detail-list">
+            <dt>ID</dt>
+            <dd>@Model.ComplaintId</dd>
+            <dt>Title</dt>
+            <dd>@Model.Title</dd>
+            <dt>Status</dt>
+            <dd><span class="badge @Model.Status">@Model.Status.ToString().Replace("InProgress", "In Progress")</span></dd>
+            <dt>Department</dt>
+            <dd>@(MockDataStore.Departments.ContainsKey(Model.DepartmentId) ? MockDataStore.Departments[Model.DepartmentId] : "Unknown")</dd>
+            <dt>Description</dt>
+            <dd>@Model.Description</dd>
+        </dl>
+
+        <form asp-action="Delete" asp-route-id="@Model.ComplaintId" method="post">
+            @Html.AntiForgeryToken()
+            <div class="actions">
+                <button class="btn btn-danger" type="submit">Delete Complaint</button>
+                <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>

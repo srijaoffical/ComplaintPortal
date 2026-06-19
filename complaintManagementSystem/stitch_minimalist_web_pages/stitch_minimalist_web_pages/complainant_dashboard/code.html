@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terra CMS - Complainant Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&amp;family=Nunito+Sans:ital,opsz,wght@0,200..1000;1,200..1000&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#c4a66a",
+                    "background": "#faf6f0",
+                    "secondary": "#6b6358",
+                    "tertiary-fixed-dim": "#dcc48e",
+                    "error-container": "#ffdad8",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#c8e8d0",
+                    "outline": "#74796e",
+                    "surface-container": "#f0ece4",
+                    "on-background": "#2e3230",
+                    "primary-fixed-dim": "#8ecf9e",
+                    "on-secondary-container": "#5e5548",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#f0e8db",
+                    "on-error": "#ffffff",
+                    "surface": "#faf6f0",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#f0e8db",
+                    "on-primary-fixed-variant": "#2a6038",
+                    "surface-bright": "#faf6f0",
+                    "on-surface-variant": "#4a4e4a",
+                    "error": "#b83230",
+                    "inverse-surface": "#2e3230",
+                    "on-secondary-fixed-variant": "#4a4538",
+                    "on-tertiary-fixed": "#221a05",
+                    "on-surface": "#2e3230",
+                    "surface-variant": "#e4e0d8",
+                    "inverse-primary": "#8ecf9e",
+                    "on-tertiary-fixed-variant": "#554020",
+                    "surface-dim": "#dbd7cf",
+                    "surface-container-highest": "#e4e0d8",
+                    "on-primary-fixed": "#002110",
+                    "tertiary-fixed": "#f8e0a8",
+                    "surface-container-high": "#eae6de",
+                    "secondary-fixed-dim": "#d4ccbf",
+                    "surface-container-low": "#f5f1ea",
+                    "primary-container": "#78a886",
+                    "inverse-on-surface": "#f5f0e8",
+                    "outline-variant": "#c4c8bc",
+                    "on-primary-container": "#d8f0de",
+                    "tertiary": "#705c30",
+                    "surface-tint": "#4a7c59",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#690005",
+                    "on-tertiary-container": "#554020",
+                    "primary": "#4a7c59",
+                    "on-secondary-fixed": "#1e1a13"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "1rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Literata"],
+                    "display": ["Literata"],
+                    "body": ["Nunito Sans"],
+                    "label": ["Nunito Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Nunito Sans', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Literata', serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .soft-shadow {
+            box-shadow: 0 4px 20px rgba(46, 50, 48, 0.06);
+        }
+        .tonal-layering {
+            background-color: rgba(240, 236, 228, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface flex min-h-screen">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full z-40 bg-surface-container-low dark:bg-surface-dim flex flex-col border-r border-outline-variant/30 w-64" id="main-sidebar">
+<div class="px-6 py-8">
+<h1 class="font-headline text-2xl font-bold text-primary dark:text-primary-fixed-dim">Terra CMS</h1>
+<p class="text-sm text-secondary leading-relaxed">IFFCO Management</p>
+</div>
+<nav class="flex-grow space-y-1 mt-4">
+<!-- Active Navigation -->
+<a class="bg-primary-container text-on-primary-container font-bold rounded-lg mx-2 px-4 py-3 flex items-center gap-3 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Inactive Navigations -->
+<a class="text-on-surface-variant hover:bg-secondary-container/50 rounded-lg mx-2 px-4 py-3 flex items-center gap-3 transition-colors transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">assignment_late</span>
+<span>Complaints</span>
+</a>
+<a class="text-on-surface-variant hover:bg-secondary-container/50 rounded-lg mx-2 px-4 py-3 flex items-center gap-3 transition-colors transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span>Analytics</span>
+</a>
+<a class="text-on-surface-variant hover:bg-secondary-container/50 rounded-lg mx-2 px-4 py-3 flex items-center gap-3 transition-colors transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Cooperatives</span>
+</a>
+<a class="text-on-surface-variant hover:bg-secondary-container/50 rounded-lg mx-2 px-4 py-3 flex items-center gap-3 transition-colors transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<button class="w-full bg-primary text-on-primary py-3 px-4 rounded-lg font-bold flex items-center justify-center gap-2 soft-shadow hover:brightness-110 transition-all active:scale-95">
+<span class="material-symbols-outlined">add</span>
+                New Complaint
+            </button>
+</div>
+<div class="p-6 flex items-center gap-3 border-t border-outline-variant/20">
+<img class="w-10 h-10 rounded-full object-cover border border-primary/20" data-alt="A warm, professional headshot of a female agricultural administrator in her late 40s. She is smiling gently at the camera against a soft-focus background of a sun-drenched rural cooperative office. The lighting is golden and natural, emphasizing a rooted and trustworthy persona consistent with an earthy, organic design system. Her attire is professional yet approachable, in muted forest green tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMGUPFnkGmApasWJt_zM5dJshUQ-kwmZKmic8mKobfeWdhtpTWfM9pQAfjSqzm4WLIGE-QysROzrvKLa55TUxJgUIPPHv1IujghJfQ_o0sCdIKjkajzOOVwnEX_8SrHnD9TBqviq6cMb0srBcQcro33sSlTAPLMTebu9c1I2YvAZHn605OdbK5rMz5V3Jo68vtWPe5OUd2wPSghXBmhg-iaTQp4R_U9YlhIutPI1Wk1VO-K3CvLi1D40yDqNv7RmvVyO1mBhPiEBwY"/>
+<div class="overflow-hidden">
+<p class="text-sm font-bold truncate">Ananya Sharma</p>
+<p class="text-xs text-on-surface-variant truncate">ID: IFFCO-2849</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-grow ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar Shell -->
+<header class="flex justify-between items-center w-full h-16 px-6 md:px-12 bg-surface/80 backdrop-blur-md sticky top-0 z-30 border-b border-outline-variant/20">
+<div class="flex items-center gap-8 flex-grow">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search complaints, cooperatives..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-secondary-container/50 text-on-surface-variant transition-colors active:opacity-70">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-secondary-container/50 text-on-surface-variant transition-colors active:opacity-70">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-8 md:p-12 max-w-7xl mx-auto w-full">
+<!-- Greeting & Header -->
+<section class="mb-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="text-4xl font-headline font-bold text-primary mb-2">Namaste, Ananya.</h2>
+<p class="text-secondary text-lg font-body leading-relaxed max-w-xl">
+                            Welcome back to the Terra dashboard. Here’s a summary of the current management status and recent activities across your sector.
+                        </p>
+</div>
+<div class="flex items-center gap-3 bg-tertiary-container/10 px-4 py-3 rounded-lg border border-tertiary-container/20">
+<span class="material-symbols-outlined text-tertiary">calendar_today</span>
+<div class="text-sm">
+<p class="font-bold text-tertiary">Current Cycle</p>
+<p class="text-on-surface-variant">Kharif Season 2024</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Summary Cards: Bento Grid Style -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<!-- Active -->
+<div class="bg-surface-container-lowest p-6 rounded-xl soft-shadow border border-outline-variant/10 group hover:border-primary/30 transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant/60">Real-time</span>
+</div>
+<p class="text-on-surface-variant font-bold mb-1">Active Complaints</p>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-headline font-bold text-on-surface">12</span>
+<span class="text-primary text-sm font-bold font-body">+2 today</span>
+</div>
+</div>
+<!-- Resolved -->
+<div class="bg-surface-container-lowest p-6 rounded-xl soft-shadow border border-outline-variant/10 group hover:border-tertiary/30 transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-tertiary/10 flex items-center justify-center text-tertiary group-hover:bg-tertiary group-hover:text-on-tertiary transition-colors">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant/60">This Month</span>
+</div>
+<p class="text-on-surface-variant font-bold mb-1">Resolved</p>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-headline font-bold text-on-surface">148</span>
+<span class="text-tertiary text-sm font-bold font-body">92% efficiency</span>
+</div>
+</div>
+<!-- Closed -->
+<div class="bg-surface-container-lowest p-6 rounded-xl soft-shadow border border-outline-variant/10 group hover:border-secondary/30 transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant/60">Archived</span>
+</div>
+<p class="text-on-surface-variant font-bold mb-1">Closed</p>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-headline font-bold text-on-surface">45</span>
+<span class="text-secondary text-sm font-bold font-body">Year to date</span>
+</div>
+</div>
+</section>
+<!-- Table Section -->
+<section class="bg-surface-container-lowest rounded-xl soft-shadow border border-outline-variant/10 overflow-hidden">
+<div class="px-8 py-6 flex items-center justify-between border-b border-outline-variant/20">
+<h3 class="text-2xl font-headline font-bold text-primary">Recent Complaints</h3>
+<div class="flex gap-2">
+<button class="px-4 py-2 text-sm font-bold rounded-lg border border-outline-variant text-secondary hover:bg-secondary-container transition-colors">Filter</button>
+<button class="px-4 py-2 text-sm font-bold rounded-lg bg-primary text-on-primary hover:brightness-110 transition-all">Export Report</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-8 py-4 text-sm font-bold text-on-surface-variant uppercase tracking-wider">Complaint ID</th>
+<th class="px-8 py-4 text-sm font-bold text-on-surface-variant uppercase tracking-wider">Cooperative Name</th>
+<th class="px-8 py-4 text-sm font-bold text-on-surface-variant uppercase tracking-wider">Category</th>
+<th class="px-8 py-4 text-sm font-bold text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-8 py-4 text-sm font-bold text-on-surface-variant uppercase tracking-wider">Date Filed</th>
+<th class="px-8 py-4 text-sm font-bold text-on-surface-variant uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5 font-bold text-primary">#CMP-8842</td>
+<td class="px-8 py-5">Green Leaf Farm Society</td>
+<td class="px-8 py-5 text-on-surface-variant">Fertilizer Supply</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-primary-container/20 text-on-primary-fixed-variant flex items-center gap-1 w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                        Active
+                                    </span>
+</td>
+<td class="px-8 py-5 text-secondary">Oct 12, 2024</td>
+<td class="px-8 py-5 text-right">
+<button class="text-primary hover:underline font-bold text-sm">View Details</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5 font-bold text-primary">#CMP-8839</td>
+<td class="px-8 py-5">Pioneer Agri-Coop</td>
+<td class="px-8 py-5 text-on-surface-variant">Credit Allocation</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-tertiary-container/20 text-on-tertiary-container flex items-center gap-1 w-fit">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                                        Resolved
+                                    </span>
+</td>
+<td class="px-8 py-5 text-secondary">Oct 10, 2024</td>
+<td class="px-8 py-5 text-right">
+<button class="text-primary hover:underline font-bold text-sm">View Details</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5 font-bold text-primary">#CMP-8835</td>
+<td class="px-8 py-5">Sun-Drenched Plains</td>
+<td class="px-8 py-5 text-on-surface-variant">Quality Control</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-secondary-container text-on-secondary-container flex items-center gap-1 w-fit">
+<span class="material-symbols-outlined text-sm">archive</span>
+                                        Closed
+                                    </span>
+</td>
+<td class="px-8 py-5 text-secondary">Oct 08, 2024</td>
+<td class="px-8 py-5 text-right">
+<button class="text-primary hover:underline font-bold text-sm">View Details</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5 font-bold text-primary">#CMP-8831</td>
+<td class="px-8 py-5">Unity Rural Farmers</td>
+<td class="px-8 py-5 text-on-surface-variant">Logistics Delay</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-primary-container/20 text-on-primary-fixed-variant flex items-center gap-1 w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                        Active
+                                    </span>
+</td>
+<td class="px-8 py-5 text-secondary">Oct 07, 2024</td>
+<td class="px-8 py-5 text-right">
+<button class="text-primary hover:underline font-bold text-sm">View Details</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-4 bg-surface-container-low/30 border-t border-outline-variant/10 flex justify-between items-center">
+<p class="text-sm text-on-surface-variant">Showing 4 of 12 active records</p>
+<div class="flex gap-2">
+<button class="p-1 rounded hover:bg-secondary-container disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-1 rounded hover:bg-secondary-container">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bottom Illustration/State Canvas Area -->
+<section class="mt-12 rounded-xl h-48 relative overflow-hidden flex items-center px-12 group">
+<div class="absolute inset-0 bg-primary/90 mix-blend-multiply z-10"></div>
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-1000 group-hover:scale-110" data-alt="An expansive, lush agricultural landscape during the golden hour. Rolling green hills and well-organized crop fields stretching towards a warm, orange-hued horizon. The visual style is naturalistic and cinematic, conveying a sense of abundance, harmony, and groundedness. The lighting is rich and atmospheric, perfectly complementing the Terra brand's rooted warmth ethos." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAD1RKmDnQBRFiOZQuKmUR8WCKrp_h6ypMJaHbdHTSu8ti7O6kDTK4gegot8w6Ci6sTgcx-Ze4h1-aTdOETWYEMI0kjklUZmiliQdTcysmgJb6S7K768isvgAv8C3JpJIO_M6ReSxmWVIKHa-IFJ2cQVsdKMpTAOtyM56yyl-V8IZzNXi7oXG6vbnxv3OVm8ptYNuHyDhCMixxPS3WGzDvNGm0DYXs5yjzNJo2Bjjg9gHdS9LA_RZHJu0tZS3xaOHCcrpROIlYmM5qk')"></div>
+</div>
+<div class="relative z-20">
+<h4 class="text-3xl font-headline font-bold text-on-primary mb-2">Sustaining Growth Together</h4>
+<p class="text-primary-fixed/80 max-w-lg font-body">Your oversight ensures that IFFCO’s cooperative network remains efficient, fair, and supportive of every farmer’s journey.</p>
+</div>
+</section>
+</div>
+<!-- Footer Shell -->
+<footer class="w-full py-6 px-8 flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-container-lowest dark:bg-surface-container border-t border-outline-variant/10 mt-auto">
+<p class="font-label text-sm text-secondary">© 2024 IFFCO - Terra Complaint Management System. Internal Use Only.</p>
+<div class="flex gap-6">
+<a class="font-label text-sm text-secondary hover:text-primary transition-colors transition-colors duration-150" href="#">Privacy Policy</a>
+<a class="font-label text-sm text-secondary hover:text-primary transition-colors transition-colors duration-150" href="#">Terms of Service</a>
+<a class="font-label text-sm text-secondary hover:text-primary transition-colors transition-colors duration-150" href="#">Support</a>
+</div>
+</footer>
+</main>
+<!-- Contextual FAB - Appears only on Dashboard -->
+<button class="fixed bottom-12 right-12 w-14 h-14 rounded-full bg-tertiary text-on-tertiary soft-shadow flex items-center justify-center hover:scale-110 transition-all active:scale-95 z-50">
+<span class="material-symbols-outlined">support_agent</span>
+</button>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.bg-surface-container-lowest').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Search focus effects
+        const searchInput = document.querySelector('input[type="text"]');
+        const searchIcon = searchInput.previousElementSibling;
+        
+        searchInput.addEventListener('focus', () => {
+            searchIcon.classList.add('text-primary');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchIcon.classList.remove('text-primary');
+        });
+    </script>
+</body></html>

@@ -1,0 +1,58 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    var knownUsers = ViewBag.KnownUsers as IEnumerable<User>;
+}
+
+<main class="auth-page">
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert">@TempData["Message"]</div>
+    }
+
+    <section class="card">
+        <h1>Welcome Back</h1>
+        <p class="subtitle">IFFCO complaint management mock portal</p>
+
+        <form asp-action="Login" method="post">
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(false, "", new { @class = "validation-summary-errors" })
+
+            <div class="form-group">
+                <label asp-for="Role"></label>
+                <select asp-for="Role" asp-items="Html.GetEnumSelectList<UserRole>()"></select>
+                <span asp-validation-for="Role"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" placeholder="asha.verma@iffco.local" />
+                <span asp-validation-for="Email"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password"></label>
+                <input asp-for="Password" placeholder="Use any value for this mock login" />
+                <span asp-validation-for="Password"></span>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" type="submit">Enter Dashboard</button>
+                <a class="btn btn-secondary" asp-action="Register">Register User</a>
+            </div>
+        </form>
+
+        <div class="hint-list">
+            <strong>Seeded mock users:</strong>
+            @if (knownUsers != null)
+            {
+                <ul>
+                    @foreach (var user in knownUsers)
+                    {
+                        <li>@user.Email - @user.Role</li>
+                    }
+                </ul>
+            }
+        </div>
+    </section>
+</main>

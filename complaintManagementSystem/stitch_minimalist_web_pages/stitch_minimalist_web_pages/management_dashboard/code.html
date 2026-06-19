@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terra CMS | Admin Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&amp;family=Nunito+Sans:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#c4a66a",
+                        "background": "#faf6f0",
+                        "secondary": "#6b6358",
+                        "tertiary-fixed-dim": "#dcc48e",
+                        "error-container": "#ffdad8",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#c8e8d0",
+                        "outline": "#74796e",
+                        "surface-container": "#f0ece4",
+                        "on-background": "#2e3230",
+                        "primary-fixed-dim": "#8ecf9e",
+                        "on-secondary-container": "#5e5548",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#f0e8db",
+                        "on-error": "#ffffff",
+                        "surface": "#faf6f0",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#f0e8db",
+                        "on-primary-fixed-variant": "#2a6038",
+                        "surface-bright": "#faf6f0",
+                        "on-surface-variant": "#4a4e4a",
+                        "error": "#b83230",
+                        "inverse-surface": "#2e3230",
+                        "on-secondary-fixed-variant": "#4a4538",
+                        "on-tertiary-fixed": "#221a05",
+                        "on-surface": "#2e3230",
+                        "surface-variant": "#e4e0d8",
+                        "inverse-primary": "#8ecf9e",
+                        "on-tertiary-fixed-variant": "#554020",
+                        "surface-dim": "#dbd7cf",
+                        "surface-container-highest": "#e4e0d8",
+                        "on-primary-fixed": "#002110",
+                        "tertiary-fixed": "#f8e0a8",
+                        "surface-container-high": "#eae6de",
+                        "secondary-fixed-dim": "#d4ccbf",
+                        "surface-container-low": "#f5f1ea",
+                        "primary-container": "#78a886",
+                        "inverse-on-surface": "#f5f0e8",
+                        "outline-variant": "#c4c8bc",
+                        "on-primary-container": "#d8f0de",
+                        "tertiary": "#705c30",
+                        "surface-tint": "#4a7c59",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#690005",
+                        "on-tertiary-container": "#554020",
+                        "primary": "#4a7c59",
+                        "on-secondary-fixed": "#1e1a13"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Literata"],
+                        "display": ["Literata"],
+                        "body": ["Nunito Sans"],
+                        "label": ["Nunito Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Nunito Sans', sans-serif; background-color: #faf6f0; color: #2e3230; }
+        h1, h2, h3, h4 { font-family: 'Literata', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .tonal-layering { background: linear-gradient(180deg, rgba(245, 241, 234, 1) 0%, rgba(240, 236, 228, 1) 100%); }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c4c8bc; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- SideNavBar (Execution from JSON) -->
+<aside class="fixed left-0 top-0 h-full z-40 bg-surface-container-low dark:bg-surface-dim h-screen w-64 flex-col border-r border-outline-variant/30 hidden md:flex">
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div>
+<h1 class="font-headline text-2xl font-bold text-primary dark:text-primary-fixed-dim">Terra CMS</h1>
+<p class="text-xs text-secondary font-label">IFFCO Management</p>
+</div>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full bg-primary text-on-primary font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-95 shadow-sm">
+<span class="material-symbols-outlined">add_circle</span>
+                New Complaint
+            </button>
+</div>
+<nav class="flex-1 space-y-1 overflow-y-auto custom-scrollbar">
+<!-- Active: Dashboard -->
+<a class="bg-primary-container text-on-primary-container font-bold rounded-lg mx-2 px-4 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                Dashboard
+            </a>
+<a class="text-on-surface-variant hover:bg-secondary-container/50 rounded-lg mx-2 px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">assignment_late</span>
+                Complaints
+            </a>
+<a class="text-on-surface-variant hover:bg-secondary-container/50 rounded-lg mx-2 px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+                Analytics
+            </a>
+<a class="text-on-surface-variant hover:bg-secondary-container/50 rounded-lg mx-2 px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">groups</span>
+                Cooperatives
+            </a>
+<a class="text-on-surface-variant hover:bg-secondary-container/50 rounded-lg mx-2 px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="p-4 border-t border-outline-variant/20 mt-auto">
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-surface-container transition-colors">
+<img class="w-10 h-10 rounded-full border-2 border-primary-container object-cover" data-alt="A professional headshot of a mature administrative manager with a warm smile, wearing a professional earth-toned blazer. The lighting is soft and natural, suggesting a bright office environment. The overall aesthetic is grounded, trustworthy, and organic, consistent with the Terra CMS brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzu7H74Bo8ebsXwjkcDdsny1uX6BP7JEBgXH6thoU2j4glU6p9aAmYKnqMYyvdHf1SQxdyhQb-93v2ZY5l-SCe0EvKtpLeCEVK2A2jvk0D3dBHHvhWrgjDbDCxWKMBeliuUqZkU1LEQ31i0NwNMXgrsPRAjMhTbgelZMrj0C_g78Nlpx36FhlY5XD4Xc19G2EBRn2byhy3FeiL8azfljKKK5Ycg2thH7AheVDZcnne8tVaTihk2MWP6FndWTVzFvS3nf3Fv0d5iMBy"/>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold truncate text-on-surface">Admin User</p>
+<p class="text-xs text-secondary truncate">Regional Resolver</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar (Execution from JSON) -->
+<header class="flex justify-between items-center w-full h-16 px-6 md:px-12 bg-surface/80 backdrop-blur-md sticky top-0 z-30 border-b border-outline-variant/20">
+<div class="flex items-center gap-6 flex-1">
+<div class="relative w-full max-w-md hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/20" placeholder="Search complaints, IDs, or cooperatives..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-secondary hover:bg-surface-container rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border border-surface"></span>
+</button>
+<button class="p-2 text-secondary hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant/30 mx-2"></div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-semibold hidden lg:block">Terra CMS</span>
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+</div>
+</header>
+<section class="p-6 md:p-8 space-y-8 animate-in fade-in duration-700">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+<div>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface">Resolver Dashboard</h2>
+<p class="text-secondary mt-1">Real-time status of grievance redressal across regional cooperatives.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container text-on-surface-variant px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 border border-outline-variant/20 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                        Filter View
+                    </button>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 shadow-sm transition-transform active:scale-95">
+<span class="material-symbols-outlined text-sm">download</span>
+                        Export Report
+                    </button>
+</div>
+</div>
+<!-- Analytics Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined">inbox</span>
+</div>
+<span class="text-xs font-bold text-primary px-2 py-1 bg-primary-fixed/30 rounded-full">+12%</span>
+</div>
+<div class="mt-4">
+<p class="text-secondary font-label text-sm">Total Complaints</p>
+<h3 class="text-3xl font-bold mt-1">1,284</h3>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<span class="text-xs font-bold text-tertiary px-2 py-1 bg-tertiary-fixed/30 rounded-full">Pending</span>
+</div>
+<div class="mt-4">
+<p class="text-secondary font-label text-sm">Awaiting Resolution</p>
+<h3 class="text-3xl font-bold mt-1">342</h3>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<span class="text-xs font-bold text-secondary px-2 py-1 bg-secondary-fixed/30 rounded-full">92% CSR</span>
+</div>
+<div class="mt-4">
+<p class="text-secondary font-label text-sm">Resolved this Month</p>
+<h3 class="text-3xl font-bold mt-1">894</h3>
+</div>
+</div>
+<!-- High Priority Chart Placeholder -->
+<div class="bg-primary text-on-primary p-6 rounded-xl shadow-md relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-on-primary/80 font-label text-sm">Critical Issues</p>
+<h3 class="text-3xl font-bold mt-1">14</h3>
+<p class="text-xs mt-2 text-on-primary-container bg-on-primary/20 inline-block px-2 py-1 rounded">Immediate Action Required</p>
+</div>
+<div class="absolute bottom-[-10px] right-[-10px] opacity-20">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">priority_high</span>
+</div>
+</div>
+</div>
+<!-- Complaint Queue & Visual Analytics -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Master Queue -->
+<div class="lg:col-span-2 space-y-4">
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-xl font-bold text-on-surface">Recent Grievances</h3>
+<div class="flex gap-2">
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-xl">sort</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-xl">more_vert</span></button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/10 text-secondary text-xs font-bold uppercase tracking-wider">
+<th class="px-6 py-4">Complaint ID</th>
+<th class="px-6 py-4">Subject &amp; Cooperative</th>
+<th class="px-6 py-4">Priority</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10 text-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-mono font-semibold text-primary">#IF-2024-0891</td>
+<td class="px-6 py-4">
+<p class="font-bold text-on-surface">Delayed Fertilizer Delivery</p>
+<p class="text-xs text-secondary">Uttar Pradesh Cooperatives (UP-9)</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 text-error font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+                                            High
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed text-xs font-bold rounded-full">In Progress</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-surface-container-high text-primary hover:bg-primary-container hover:text-on-primary-container transition-colors" title="View Details">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-surface-container-high text-tertiary hover:bg-tertiary-container hover:text-on-tertiary-container transition-colors" title="Assign">
+<span class="material-symbols-outlined text-lg">person_add</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-primary text-on-primary hover:bg-primary/90 transition-colors" title="Resolve">
+<span class="material-symbols-outlined text-lg">check</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-mono font-semibold text-primary">#IF-2024-0902</td>
+<td class="px-6 py-4">
+<p class="font-bold text-on-surface">Soil Health Portal Error</p>
+<p class="text-xs text-secondary">Maharashtra Regional Center</p>
+</td>
+<td class="px-6 py-4">
+<span class="text-on-surface-variant font-bold">Medium</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-xs font-bold rounded-full">Awaiting Info</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-surface-container-high text-primary"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-surface-container-high text-tertiary"><span class="material-symbols-outlined text-lg">person_add</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-primary text-on-primary"><span class="material-symbols-outlined text-lg">check</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-mono font-semibold text-primary">#IF-2024-0915</td>
+<td class="px-6 py-4">
+<p class="font-bold text-on-surface">Bulk Order Payment Failure</p>
+<p class="text-xs text-secondary">Punjab Farmer Society</p>
+</td>
+<td class="px-6 py-4">
+<span class="text-error font-bold">Urgent</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-primary-fixed text-on-primary-fixed-variant text-xs font-bold rounded-full">New</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-surface-container-high text-primary"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-surface-container-high text-tertiary"><span class="material-symbols-outlined text-lg">person_add</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-primary text-on-primary"><span class="material-symbols-outlined text-lg">check</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-mono font-semibold text-primary">#IF-2024-0922</td>
+<td class="px-6 py-4">
+<p class="font-bold text-on-surface">Membership Verification</p>
+<p class="text-xs text-secondary">Gujarat Agri-Network</p>
+</td>
+<td class="px-6 py-4">
+<span class="text-on-surface-variant/60">Low</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-xs font-bold rounded-full">Triaging</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-surface-container-high text-primary"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-surface-container-high text-tertiary"><span class="material-symbols-outlined text-lg">person_add</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-primary text-on-primary"><span class="material-symbols-outlined text-lg">check</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="px-6 py-4 bg-surface-container-low/50 flex items-center justify-between">
+<p class="text-xs text-secondary">Showing 1 to 4 of 342 entries</p>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container-high transition-colors text-secondary"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-on-primary font-bold text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container-high transition-colors text-on-surface font-bold text-xs">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container-high transition-colors text-on-surface font-bold text-xs">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container-high transition-colors text-secondary"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Column (Sidebar within Content) -->
+<div class="space-y-8">
+<!-- Status Chart Card -->
+<div class="bg-white/50 backdrop-blur-sm p-6 rounded-xl border border-outline-variant/30 shadow-sm">
+<h3 class="text-lg font-bold mb-4">Volume by Category</h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-sm mb-1 font-label">
+<span>Logistics &amp; Delivery</span>
+<span class="font-bold">45%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1 font-label">
+<span>Payment &amp; Finance</span>
+<span class="font-bold">28%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 28%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1 font-label">
+<span>Technical Support</span>
+<span class="font-bold">17%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 17%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1 font-label">
+<span>Product Quality</span>
+<span class="font-bold">10%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error/60 rounded-full" style="width: 10%"></div>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 text-sm text-primary font-bold hover:underline flex items-center justify-center gap-1">
+                            Full Category Breakdown
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Task Notifications / Alerts -->
+<div class="bg-surface-container-high/40 p-6 rounded-xl border-l-4 border-tertiary">
+<h3 class="text-sm font-bold uppercase tracking-widest text-tertiary mb-3">System Alerts</h3>
+<div class="space-y-4">
+<div class="flex gap-3">
+<div class="text-tertiary"><span class="material-symbols-outlined">warning</span></div>
+<p class="text-sm">Regional server maintenance in <strong>Western Hub</strong> scheduled for 23:00 tonight.</p>
+</div>
+<div class="flex gap-3">
+<div class="text-primary"><span class="material-symbols-outlined">info</span></div>
+<p class="text-sm">New policy guidelines for <strong>Fertilizer Subsidy</strong> complaints updated.</p>
+</div>
+</div>
+</div>
+<!-- Map Interaction Placeholder -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-inner h-48 relative group cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A stylized digital map visualization showing agricultural clusters across India, focused on rural zones with glowing hot-spots indicating complaint density. The map uses a sophisticated color scheme of sage greens, deep ochres, and muted forest tones, matching the Terra CMS grounded corporate aesthetic. Soft glowing nodes appear in areas of high activity." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDclqEYFZkjHe7GQsyAY8v6ygAw9zS0fjsGS6nTwJixsvc4WV50uTJd01K2SBYOW-NSa_DBUfaw3ae6AmlNM01Ffq9bhmszDmSkSgp4rpOZD-b-RHCCRpAX0AL6-KcXLizyEj4Y7F9dwInYy1RJAWCkHIOF9mIkUOJ38P5N-6SLcj64KHVP8cpy5kjy7z2xDyYWB1B5qZwfeUxMEULVNZqzFPMi6Q4mtg2SM2YTCSJkRPkOHDQ65XI3GHavm8BJs4wC-KIfS8Mh94xC')"></div>
+<div class="absolute inset-0 bg-primary/20 mix-blend-multiply"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-white/90 backdrop-blur px-4 py-2 rounded-full text-xs font-bold text-on-surface shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">map</span>
+                                View Regional Heatmap
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer (Execution from JSON) -->
+<footer class="w-full py-6 px-8 flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-container-lowest dark:bg-surface-container border-t border-outline-variant/10 mt-auto">
+<p class="font-label text-sm text-secondary">© 2024 IFFCO - Terra Complaint Management System. Internal Use Only.</p>
+<div class="flex gap-6">
+<a class="text-secondary hover:text-primary transition-colors text-sm font-label" href="#">Privacy Policy</a>
+<a class="text-secondary hover:text-primary transition-colors text-sm font-label" href="#">Terms of Service</a>
+<a class="text-secondary hover:text-primary transition-colors text-sm font-label" href="#">Support</a>
+</div>
+</footer>
+</main>
+<!-- Floating Quick Action for Mobile (Hidden on Desktop) -->
+<button class="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center z-50">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+<script>
+        // Simple micro-interaction for rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', () => {
+                // Potential interaction: Expand row or open modal
+                console.log('Viewing complaint details...');
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+    </script>
+</body></html>

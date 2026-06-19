@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terra CMS | IFFCO Login</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&amp;family=Nunito+Sans:ital,opsz,wght@0,200..1000;1,200..1000&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#c4a66a",
+                    "background": "#faf6f0",
+                    "secondary": "#6b6358",
+                    "tertiary-fixed-dim": "#dcc48e",
+                    "error-container": "#ffdad8",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#c8e8d0",
+                    "outline": "#74796e",
+                    "surface-container": "#f0ece4",
+                    "on-background": "#2e3230",
+                    "primary-fixed-dim": "#8ecf9e",
+                    "on-secondary-container": "#5e5548",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#f0e8db",
+                    "on-error": "#ffffff",
+                    "surface": "#faf6f0",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#f0e8db",
+                    "on-primary-fixed-variant": "#2a6038",
+                    "surface-bright": "#faf6f0",
+                    "on-surface-variant": "#4a4e4a",
+                    "error": "#b83230",
+                    "inverse-surface": "#2e3230",
+                    "on-secondary-fixed-variant": "#4a4538",
+                    "on-tertiary-fixed": "#221a05",
+                    "on-surface": "#2e3230",
+                    "surface-variant": "#e4e0d8",
+                    "inverse-primary": "#8ecf9e",
+                    "on-tertiary-fixed-variant": "#554020",
+                    "surface-dim": "#dbd7cf",
+                    "surface-container-highest": "#e4e0d8",
+                    "on-primary-fixed": "#002110",
+                    "tertiary-fixed": "#f8e0a8",
+                    "surface-container-high": "#eae6de",
+                    "secondary-fixed-dim": "#d4ccbf",
+                    "surface-container-low": "#f5f1ea",
+                    "primary-container": "#78a886",
+                    "inverse-on-surface": "#f5f0e8",
+                    "outline-variant": "#c4c8bc",
+                    "on-primary-container": "#d8f0de",
+                    "tertiary": "#705c30",
+                    "surface-tint": "#4a7c59",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#690005",
+                    "on-tertiary-container": "#554020",
+                    "primary": "#4a7c59",
+                    "on-secondary-fixed": "#1e1a13"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "1rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Literata"],
+                    "display": ["Literata"],
+                    "body": ["Nunito Sans"],
+                    "label": ["Nunito Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Nunito Sans', sans-serif;
+            background-color: #faf6f0;
+            color: #2e3230;
+        }
+        h1, h2, h3 {
+            font-family: 'Literata', serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .terra-card-shadow {
+            box-shadow: 0 4px 20px rgba(46, 50, 48, 0.06);
+        }
+        .input-focus-ring:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.2);
+            border-color: #4a7c59;
+        }
+        .role-option input:checked + div {
+            background-color: #78a886;
+            color: #ffffff;
+            border-color: #4a7c59;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation (Shell Implementation) -->
+<header class="flex justify-between items-center w-full h-16 px-6 md:px-12 bg-surface/80 backdrop-blur-md sticky top-0 z-30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="font-headline font-semibold text-primary text-xl">Terra CMS</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">help_outline</span>
+</div>
+</header>
+<main class="flex-grow flex items-center justify-center p-6 relative overflow-hidden">
+<!-- Atmospheric Background Elements -->
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary-fixed/20 rounded-full blur-[120px] -z-10"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-tertiary-fixed/20 rounded-full blur-[120px] -z-10"></div>
+<!-- Login Card -->
+<div class="w-full max-w-md bg-surface-container-lowest terra-card-shadow rounded-xl p-8 md:p-10 transition-all duration-300">
+<div class="text-center mb-10">
+<div class="inline-flex items-center justify-center w-16 h-16 bg-primary-fixed rounded-full mb-6">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">landscape</span>
+</div>
+<h1 class="text-3xl font-bold text-on-surface mb-2">Welcome Back</h1>
+<p class="text-on-surface-variant font-body">IFFCO Management Portal</p>
+</div>
+<form action="#" class="space-y-6" method="POST">
+<!-- Role Selection -->
+<div class="space-y-3">
+<label class="text-sm font-semibold text-on-surface-variant px-1">Access Role</label>
+<div class="grid grid-cols-3 gap-2 p-1.5 bg-surface-container rounded-lg border border-outline-variant/30">
+<label class="role-option cursor-pointer group">
+<input checked="" class="hidden" name="role" type="radio" value="complainant"/>
+<div class="flex flex-col items-center justify-center py-2 px-1 rounded-md text-xs font-bold text-on-surface-variant border border-transparent transition-all duration-200 hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-lg mb-1">person</span>
+                                Complainant
+                            </div>
+</label>
+<label class="role-option cursor-pointer group">
+<input class="hidden" name="role" type="radio" value="resolver"/>
+<div class="flex flex-col items-center justify-center py-2 px-1 rounded-md text-xs font-bold text-on-surface-variant border border-transparent transition-all duration-200 hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-lg mb-1">build</span>
+                                Resolver
+                            </div>
+</label>
+<label class="role-option cursor-pointer group">
+<input class="hidden" name="role" type="radio" value="admin"/>
+<div class="flex flex-col items-center justify-center py-2 px-1 rounded-md text-xs font-bold text-on-surface-variant border border-transparent transition-all duration-200 hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-lg mb-1">admin_panel_settings</span>
+                                Admin
+                            </div>
+</label>
+</div>
+</div>
+<!-- Inputs -->
+<div class="space-y-4">
+<div class="relative group">
+<label class="absolute -top-2.5 left-3 bg-surface-container-lowest px-1 text-xs font-bold text-primary transition-all" for="user-id">User ID</label>
+<input class="w-full bg-transparent border border-outline-variant rounded-lg px-4 py-3.5 font-body text-on-surface placeholder:text-outline-variant/60 input-focus-ring transition-all" id="user-id" placeholder="Enter your identification" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-on-surface-variant opacity-50">badge</span>
+</div>
+<div class="relative group">
+<label class="absolute -top-2.5 left-3 bg-surface-container-lowest px-1 text-xs font-bold text-primary transition-all" for="password">Password</label>
+<input class="w-full bg-transparent border border-outline-variant rounded-lg px-4 py-3.5 font-body text-on-surface placeholder:text-outline-variant/60 input-focus-ring transition-all" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-3.5 text-on-surface-variant opacity-50 hover:opacity-100 transition-opacity" type="button">
+<span class="material-symbols-outlined text-xl">visibility_off</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between px-1">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary/20 cursor-pointer" type="checkbox"/>
+<span class="text-sm text-on-surface-variant group-hover:text-primary transition-colors">Keep me signed in</span>
+</label>
+<a class="text-sm font-bold text-primary hover:text-primary-container transition-colors" href="#">Forgot Access?</a>
+</div>
+<button class="w-full bg-primary text-on-primary font-bold py-4 rounded-lg terra-card-shadow hover:bg-primary-container transition-all duration-300 active:scale-[0.98] flex items-center justify-center gap-2" type="submit">
+                    Enter Dashboard
+                    <span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+</form>
+<div class="mt-8 pt-8 border-t border-outline-variant/20">
+<div class="flex items-center justify-center gap-4">
+<div class="w-12 h-12 rounded-full bg-cover bg-center opacity-80 grayscale hover:grayscale-0 transition-all duration-500 cursor-pointer border-2 border-transparent hover:border-primary" data-alt="A macro close-up of a vibrant green tea leaf with intricate vein details, backlit by warm golden hour sunlight, conveying growth and organic nature, high-end photography style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAqSpeufm3G-hCX3-gbrqFuZc9AtwSaUMHNYF-cR_cnwolrZ6339hfZyWRQztYJYegmXDdiXe3U38aK0--zFqaHP8qDQhQprht9I5V0Lk0y23HHBDRxZrE1urqRx_ytmCsLIbBO3J8aNJIvtWg7oLLH-rE5KAOg1F_bHXytg_Ldsj4x63gj_W4uG2AwQ1jWS_eXX5Qjlag6dNhndpoKtZzza1nlfIynW5RpygxpXZVIQnGTbR0lMRMbwJGcUrLkhzHj8CDzQGrFibPt')"></div>
+<p class="text-xs text-on-surface-variant leading-relaxed italic max-w-[200px]">
+                        "Rooted in tradition, growing through technology."
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (Shell Implementation) -->
+<footer class="w-full py-6 px-8 flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-container-lowest border-t border-outline-variant/10">
+<p class="font-label text-sm text-secondary">© 2024 IFFCO - Terra Complaint Management System. Internal Use Only.</p>
+<div class="flex gap-6">
+<a class="font-label text-sm text-secondary hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label text-sm text-secondary hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label text-sm text-secondary hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</footer>
+<script>
+        // Simple Interaction logic for Role Selection
+        const roleOptions = document.querySelectorAll('.role-option input');
+        roleOptions.forEach(option => {
+            option.addEventListener('change', (e) => {
+                // Subtle visual feedback on change can be added here
+                console.log('Role switched to:', e.target.value);
+            });
+        });
+
+        // Toggle Password Visibility
+        const togglePass = document.querySelector('button[type="button"]');
+        const passInput = document.querySelector('#password');
+        togglePass.addEventListener('click', () => {
+            const isPass = passInput.type === 'password';
+            passInput.type = isPass ? 'text' : 'password';
+            togglePass.querySelector('span').textContent = isPass ? 'visibility' : 'visibility_off';
+        });
+
+        // Form Submission visual state
+        const form = document.querySelector('form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = form.querySelector('button[type="submit"]');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = `<span class="material-symbols-outlined animate-spin">progress_activity</span> Authenticating...`;
+            btn.disabled = true;
+            btn.classList.add('opacity-80');
+            
+            setTimeout(() => {
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+                btn.classList.remove('opacity-80');
+                // Redirect logic would go here
+            }, 1500);
+        });
+    </script>
+</body></html>

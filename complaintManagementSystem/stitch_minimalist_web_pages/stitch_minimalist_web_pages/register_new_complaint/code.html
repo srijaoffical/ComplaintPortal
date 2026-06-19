@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terra CMS - Complaint Registration</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&amp;family=Nunito+Sans:ital,opsz,wght@0,200..1000;1,200..1000&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#c4a66a",
+                        "background": "#faf6f0",
+                        "secondary": "#6b6358",
+                        "tertiary-fixed-dim": "#dcc48e",
+                        "error-container": "#ffdad8",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#c8e8d0",
+                        "outline": "#74796e",
+                        "surface-container": "#f0ece4",
+                        "on-background": "#2e3230",
+                        "primary-fixed-dim": "#8ecf9e",
+                        "on-secondary-container": "#5e5548",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#f0e8db",
+                        "on-error": "#ffffff",
+                        "surface": "#faf6f0",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#f0e8db",
+                        "on-primary-fixed-variant": "#2a6038",
+                        "surface-bright": "#faf6f0",
+                        "on-surface-variant": "#4a4e4a",
+                        "error": "#b83230",
+                        "inverse-surface": "#2e3230",
+                        "on-secondary-fixed-variant": "#4a4538",
+                        "on-tertiary-fixed": "#221a05",
+                        "on-surface": "#2e3230",
+                        "surface-variant": "#e4e0d8",
+                        "inverse-primary": "#8ecf9e",
+                        "on-tertiary-fixed-variant": "#554020",
+                        "surface-dim": "#dbd7cf",
+                        "surface-container-highest": "#e4e0d8",
+                        "on-primary-fixed": "#002110",
+                        "tertiary-fixed": "#f8e0a8",
+                        "surface-container-high": "#eae6de",
+                        "secondary-fixed-dim": "#d4ccbf",
+                        "surface-container-low": "#f5f1ea",
+                        "primary-container": "#78a886",
+                        "inverse-on-surface": "#f5f0e8",
+                        "outline-variant": "#c4c8bc",
+                        "on-primary-container": "#d8f0de",
+                        "tertiary": "#705c30",
+                        "surface-tint": "#4a7c59",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#690005",
+                        "on-tertiary-container": "#554020",
+                        "primary": "#4a7c59",
+                        "on-secondary-fixed": "#1e1a13"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Literata"],
+                        "display": ["Literata"],
+                        "body": ["Nunito Sans"],
+                        "label": ["Nunito Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Nunito Sans', sans-serif; background-color: #faf6f0; }
+        .font-headline { font-family: 'Literata', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(8px); }
+        .custom-shadow { box-shadow: 0 4px 20px rgba(46, 50, 48, 0.06); }
+    </style>
+</head>
+<body class="text-on-surface bg-background min-h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full h-16 px-6 md:px-12 bg-surface/80 backdrop-blur-md sticky top-0 z-30 border-b border-outline-variant/20">
+<div class="flex items-center gap-4">
+<span class="font-headline font-semibold text-primary text-xl">Terra CMS</span>
+<div class="hidden md:flex ml-8 gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Dashboard</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 text-sm" href="#">Complaints</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Analytics</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a management executive with a warm, friendly smile, set against a soft-focus office background with natural lighting and earthy tones consistent with a forest-green brand aesthetic. The lighting is bright and airy, conveying approachable leadership and organic professionalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOXjHfAyc8UztH5PJQPiMleYuFB3aQn-1BmEtBI_1QrSbfv_y4j_oTXaJ2k12JsbuAS9H3u13tKkBgKWzyzCqcA70RH6wuqApgf0SXmW0Eu9FZ9FzZAZnD2IGDtCXHiVsYVLCH8XvQJHIkISZS1uvugWbwA0o-zWjBe4_JkmVDnVHsGNdNuIYTDAQjQP_TaenWGw-Vo_Iv019Yu-iGq95F86AHgxk0Z_96eA64_zbPe1cyhiFlmOksyxj-o_aaNB_lliqi4P_FCqdy"/>
+</div>
+</div>
+</header>
+<div class="flex">
+<!-- SideNavBar (Hidden on small screens) -->
+<aside class="hidden md:flex flex-col fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 bg-surface-container-low border-r border-outline-variant/30 z-20">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">dual_screen</span>
+</div>
+<div>
+<h2 class="font-headline text-lg font-bold text-primary">Terra CMS</h2>
+<p class="text-xs text-secondary leading-tight">IFFCO Management</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="text-on-surface-variant hover:bg-secondary-container/50 rounded-lg px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="bg-primary-container text-on-primary-container font-bold rounded-lg px-4 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment_late</span>
+<span class="text-sm font-medium">Complaints</span>
+</a>
+<a class="text-on-surface-variant hover:bg-secondary-container/50 rounded-lg px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-sm font-medium">Analytics</span>
+</a>
+<a class="text-on-surface-variant hover:bg-secondary-container/50 rounded-lg px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-sm font-medium">Cooperatives</span>
+</a>
+<a class="text-on-surface-variant hover:bg-secondary-container/50 rounded-lg px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-6 border-t border-outline-variant/10">
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">add</span>
+<span>New Complaint</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-6 md:p-12">
+<div class="max-w-4xl mx-auto">
+<!-- Header Section -->
+<div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<nav class="flex gap-2 text-xs text-secondary mb-2 uppercase tracking-wider font-bold">
+<a class="hover:text-primary" href="#">Dashboard</a>
+<span>/</span>
+<a class="hover:text-primary" href="#">Complaints</a>
+<span>/</span>
+<span class="text-on-surface">Registration</span>
+</nav>
+<h1 class="font-headline text-4xl font-bold text-on-background">File New Complaint</h1>
+<p class="text-secondary mt-2 max-w-lg">Please provide the necessary details regarding the issue. Our team will review the submission within 24-48 business hours.</p>
+</div>
+<div class="hidden lg:block w-32 h-32 opacity-20 pointer-events-none">
+
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Form Container -->
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-surface-container-low p-8 rounded-xl custom-shadow border border-outline-variant/10">
+<form class="space-y-6" id="complaintForm">
+<!-- Title Field -->
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2" for="title">Complaint Title</label>
+<input class="w-full bg-surface-container-lowest border-outline-variant rounded-lg p-3 text-on-surface focus:ring-primary focus:border-primary transition-all" id="title" placeholder="Briefly describe the issue (e.g., Delayed delivery in Sector 4)" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Category Field -->
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2" for="category">Category</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border-outline-variant rounded-lg p-3 text-on-surface focus:ring-primary focus:border-primary transition-all appearance-none" id="category">
+<option disabled="" selected="" value="">Select Category</option>
+<option value="logistics">Logistics &amp; Supply</option>
+<option value="quality">Product Quality</option>
+<option value="pricing">Pricing &amp; Billing</option>
+<option value="cooperative">Cooperative Conflict</option>
+<option value="other">Other</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-secondary">expand_more</span>
+</div>
+</div>
+<!-- Department Field -->
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2" for="department">Department</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border-outline-variant rounded-lg p-3 text-on-surface focus:ring-primary focus:border-primary transition-all appearance-none" id="department">
+<option value="auto">Auto-mapped (Detection...)</option>
+<option value="agri">Agriculture Operations</option>
+<option value="finance">Finance &amp; Accounts</option>
+<option value="legal">Legal Compliance</option>
+<option value="support">Customer Support</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-secondary">corporate_fare</span>
+</div>
+</div>
+</div>
+<!-- Description Field -->
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2" for="description">Detailed Description</label>
+<textarea class="w-full bg-surface-container-lowest border-outline-variant rounded-lg p-3 text-on-surface focus:ring-primary focus:border-primary transition-all" id="description" placeholder="Provide as much detail as possible, including dates, locations, and personnel involved..." rows="5"></textarea>
+</div>
+<!-- Attachment Field -->
+<div>
+<label class="block text-sm font-bold text-on-surface-variant mb-2">Attachments (Optional)</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-8 flex flex-col items-center justify-center bg-surface-container-lowest hover:bg-secondary-container/20 transition-colors cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary">cloud_upload</span>
+</div>
+<p class="text-sm font-bold text-on-surface">Click to upload or drag and drop</p>
+<p class="text-xs text-secondary mt-1">PDF, JPG, PNG (Max. 10MB)</p>
+<input class="hidden" id="fileUpload" type="file"/>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center justify-end gap-4 pt-4">
+<button class="px-6 py-3 rounded-lg font-bold text-secondary hover:bg-secondary-container/50 transition-colors active:scale-95" type="button">
+                                        Cancel
+                                    </button>
+<button class="px-10 py-3 bg-primary text-on-primary rounded-lg font-bold shadow-md hover:bg-primary-container transition-all active:scale-95" type="submit">
+                                        Register Complaint
+                                    </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Guidance Sidebar -->
+<div class="space-y-6">
+<!-- Bento Tip Card -->
+<div class="bg-tertiary-container/10 p-6 rounded-xl border border-tertiary-container/30 relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-16 h-16 bg-tertiary-container/20 rounded-full blur-xl"></div>
+<div class="flex items-center gap-2 text-tertiary font-bold mb-3">
+<span class="material-symbols-outlined">lightbulb</span>
+<span class="text-sm uppercase tracking-wider">Filing Tip</span>
+</div>
+<p class="text-sm text-on-tertiary-container leading-relaxed">
+                                Clear titles like <strong>"Shortage of Urea in Noida Hub"</strong> help our automated system route your complaint to the right specialist 40% faster.
+                            </p>
+</div>
+<!-- Info Card -->
+<div class="bg-surface-container-low p-6 rounded-xl custom-shadow border border-outline-variant/10">
+<h3 class="font-headline font-bold text-on-surface mb-4">What happens next?</h3>
+<ul class="space-y-4">
+<li class="flex gap-3">
+<div class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="text-primary text-[10px] font-bold">1</span>
+</div>
+<div class="text-xs">
+<p class="font-bold text-on-surface">Ticket Generation</p>
+<p class="text-secondary">You will receive a unique ID via SMS and Email instantly.</p>
+</div>
+</li>
+<li class="flex gap-3">
+<div class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="text-primary text-[10px] font-bold">2</span>
+</div>
+<div class="text-xs">
+<p class="font-bold text-on-surface">Department Review</p>
+<p class="text-secondary">Assigned officer validates the facts within 24 hours.</p>
+</div>
+</li>
+<li class="flex gap-3">
+<div class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="text-primary text-[10px] font-bold">3</span>
+</div>
+<div class="text-xs">
+<p class="font-bold text-on-surface">Resolution</p>
+<p class="text-secondary">Most issues are resolved within 3-5 business days.</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Map / Location Placeholder -->
+<div class="rounded-xl overflow-hidden h-48 relative border border-outline-variant/10 shadow-sm">
+<div class="absolute inset-0 bg-secondary-container/20">
+<img class="w-full h-full object-cover" data-alt="A stylized, minimalist map illustration showing organic green topography and subtle road networks of a rural agricultural region. The map uses a soft forest green and cream color palette with elegant typography for city markers, conveying a sense of grounded geographical context for agricultural complaints." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrBbBKAQVRs10Q1m8679umJesqvFP3WvXWM_fzuKxi3yhEj83JTprNyBKRqUZ-CKQ59C-K2ed6zex7Hz0iMNaAhu52-gdnkluu1j11OBZH7lC9Ogp7wqaPtWXt2TIOmrhbIBwkr0HYuDgWzxaoIS8Qdvj_wjUYuPpVEhvT5lXnLnk62sdd451KK5SjXePrMfq2hwH6DXn5Pt8LAeg5W1-VhPQU5j4-KX6sDNY_DAzhDjXhtVghPQeQVzCmFq7C23jxjahYKCMdwg-R"/>
+</div>
+<div class="absolute bottom-3 left-3 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full border border-outline-variant/20 shadow-sm">
+<span class="text-[10px] font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">location_on</span>
+                                    New Delhi, Regional Hub
+                                </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-8 px-8 flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-container-lowest border-t border-outline-variant/10 mt-12 md:ml-64 md:w-[calc(100%-16rem)]">
+<div class="flex flex-col items-center md:items-start gap-1">
+<p class="font-label text-sm text-secondary">© 2024 IFFCO - Terra Complaint Management System. Internal Use Only.</p>
+</div>
+<div class="flex gap-6">
+<a class="font-label text-sm text-secondary hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label text-sm text-secondary hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label text-sm text-secondary hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</footer>
+<script>
+        // Micro-interactions and simple logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('complaintForm');
+            const fileInput = document.getElementById('fileUpload');
+            const uploadArea = fileInput.parentElement;
+
+            // Handle file selection click
+            uploadArea.addEventListener('click', () => fileInput.click());
+
+            // Handle form submission
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = e.target.querySelector('button[type="submit"]');
+                const originalText = btn.innerHTML;
+                
+                btn.disabled = true;
+                btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Processing...';
+                
+                setTimeout(() => {
+                    btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Registered!';
+                    btn.classList.replace('bg-primary', 'bg-tertiary-container');
+                    
+                    // Reset after 3 seconds
+                    setTimeout(() => {
+                        btn.disabled = false;
+                        btn.innerHTML = originalText;
+                        btn.classList.replace('bg-tertiary-container', 'bg-primary');
+                        form.reset();
+                    }, 3000);
+                }, 1500);
+            });
+
+            // Dynamic Category -> Department Mapping Simulation
+            const categorySelect = document.getElementById('category');
+            const deptSelect = document.getElementById('department');
+
+            categorySelect.addEventListener('change', (e) => {
+                const val = e.target.value;
+                deptSelect.classList.add('ring-2', 'ring-primary/20');
+                
+                setTimeout(() => {
+                    if (val === 'logistics') deptSelect.value = 'agri';
+                    if (val === 'pricing') deptSelect.value = 'finance';
+                    if (val === 'cooperative') deptSelect.value = 'legal';
+                    if (val === 'quality') deptSelect.value = 'support';
+                    
+                    deptSelect.classList.remove('ring-2', 'ring-primary/20');
+                }, 400);
+            });
+        });
+    </script>
+</body></html>
